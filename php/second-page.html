@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <title>Project Manager - Add New Project</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="style-vertical.css">
+    </head>
+    <body>
+        <nav id="main-navigation">
+            <ul class="nav-menu">
+                <li class="has-submenu">
+                    <a href="first-page.html"><span class="sprite-icon icon-home"></span> Dashboard</a>
+                    <ul class="submenu">
+                        <li><a href="stats.html"><span class="sprite-icon icon-stats"></span> Statistici Generale</a></li>
+                        <li><a href="reports.html"><span class="sprite-icon icon-reports"></span> Rapoarte Lunare</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="second-page.html"><span class="sprite-icon icon-add"></span> Adauga Proiect</a></li>
+                <li><a href="request-form.html"><span class="sprite-icon icon-request"></span> Cereri</a></li> 
+                <li><a href="feedback-form.html"><span class="sprite-icon icon-feedback"></span> Feedback</a></li> 
+                <li><a href="admin.html"><span class="sprite-icon icon-admin"></span> Admin</a></li> 
+
+                <li class="has-submenu">
+                    <a href="widgets.html"><span class="sprite-icon icon-widgets"></span> Widgeturi</a>
+                    <ul class="submenu">
+                        <li><a href="charts.html"><span class="sprite-icon icon-charts"></span> Grafice</a></li>
+                        <li><a href="alerts.html"><span class="sprite-icon icon-alerts"></span> Alerte Sistem</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+        <main>
+            <header>
+                <h1>Add New Project to Management System</h1>
+                <p>
+                    Use the form below to register a <span>new activity</span>.
+                    Please fill in all <strong>required fields</strong>.
+                </p>
+            </header>
+
+            <form action="success.html" method="post" name="formular_proiect" class="animatie-intrare">
+                
+                <fieldset class="form-section">
+                    <legend><strong>General Information</strong></legend>
+                    
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="project_name">Project Name:</label>
+                            <input type="text" id="project_name" name="project_name" maxlength="50" value="Unnamed Project">
+                        </div>
+                    </div>
+
+                    <div class="form-row multi-col">
+                        <div class="form-group">
+                            <label for="ref_code">Reference Code:</label>
+                            <input type="text" id="ref_code" name="ref_code" readonly value="PRJ-2026">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="version">Version:</label>
+                            <input type="number" id="version" name="version" value="1" min="1" max="10">
+                        </div>
+                    </div>
+
+                    <div class="form-row multi-col">
+                        <div class="form-group">
+                            <label for="priority">Priority Level:</label>
+                            <select id="priority" name="priority" title="Select urgency">
+                                <option value="low">Low Priority</option>
+                                <option value="med" selected>Medium Priority</option>
+                                <option value="high">High Priority</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="team_members">Number of team members:</label>
+                            <input type="number" id="team_members" name="team_members" value="1" min="1" max="5">
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section">
+                    <legend><strong>Technical Specifications</strong></legend>
+                    
+                    <div class="form-row">
+                        <div class="form-group full-width">
+                            <label for="description">Description:</label>
+                            <textarea id="description" name="description" rows="5">Enter technical description of the project here</textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-row three-col">
+                        <div class="form-group">
+                            <strong>Project Type:</strong><br>
+                            <label><input type="radio" name="type" value="int" checked> Internal Development</label><br>
+                            <label><input type="radio" name="type" value="ext"> Client-Facing</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <strong>Resources:</strong><br>
+                            <label><input type="checkbox" name="res1" value="cs" disabled> Cloud Server</label><br>
+                            <label><input type="checkbox" name="res2" value="eb"> Extra Budget</label><br>
+                            <label><input type="checkbox" name="res3" value="cf"> Contingency Fund</label>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="dept"><strong>Assign Department:</strong></label><br>
+                            <select id="dept" name="dept" multiple size="3" style="width: 100%;">
+                                <option value="it" selected>IT Department</option>
+                                <option value="hr">Human Resources</option>
+                                <option value="mkt">Marketing</option>
+                                <option value="sales">Sales Team</option>
+                            </select>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <fieldset class="form-section" style="background-color: transparent; border: none; padding-left: 0;">
+                    <div class="form-group">
+                        <strong>Submission Guidelines:</strong>
+                        <ol>
+                            <li>Verify all data strings.</li>
+                            <li>
+                                Check resource availability:
+                                <ul>
+                                    <li>Hardware allocation</li>
+                                    <li>Software licenses</li>
+                                </ul>
+                            </li>
+                        </ol>
+                    </div>
+
+                    <div class="form-actions">
+                        <input type="submit" value="Save Project Data">
+                        <input type="reset" value="Clear Form">
+                    </div>
+                </fieldset>
+
+            </form>
+
+            <footer>
+                <br>
+                <img src="logo.png" alt="Company Logo" width="120" height="60">
+                <br><br>
+                <a href="first-page.html" title="Back to Main Dashboard">Return to Dashboard</a>
+            </footer>
+        </main>
+    </body>
+</html>

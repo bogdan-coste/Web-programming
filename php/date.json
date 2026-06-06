@@ -1,0 +1,6 @@
+[
+  { "id": 1, "nume": "Site E-commerce", "status": "To Do"},
+  { "id": 2, "nume": "App Mobil", "status": "In Progress"},
+  { "id": 3, "nume": "Mentenanta Server", "status": "In Progress"},
+  { "id": 4, "nume": "Securitate Cibernetica", "status": "Done"}
+]

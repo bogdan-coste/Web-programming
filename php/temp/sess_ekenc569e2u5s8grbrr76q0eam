@@ -1,0 +1,1 @@
+post_login_redirect|s:12:"/favicon.ico";captcha_num1|i:5;captcha_num2|i:6;user_id|i:1;username|s:5:"admin";role|s:5:"admin";full_name|s:11:"Hacked User";logged_in_at|i:1779693523;ip_address|s:3:"::1";csrf_token|s:64:"4610d4ddc690fb894780493f413fcb124ae5a1a15a70f2fc12dd9d6c44865647";

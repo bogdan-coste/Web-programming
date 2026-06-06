@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Panel - Status Proiecte</title>
+    <link rel="stylesheet" href="style-admin.css">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="reader.js"></script>
+</head>
+<body style="display: flex;"> 
+        <nav id="main-navigation">
+            <ul class="nav-menu">
+                <li class="has-submenu">
+                    <a href="first-page.html"><span class="sprite-icon icon-home"></span> Dashboard</a>
+                    <ul class="submenu">
+                        <li><a href="stats.html"><span class="sprite-icon icon-stats"></span> Statistici Generale</a></li>
+                        <li><a href="reports.html"><span class="sprite-icon icon-reports"></span> Rapoarte Lunare</a></li>
+                        <li><a href="request-form.html"><span class="sprite-icon icon-request"></span> Cereri</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="second-page.html"><span class="sprite-icon icon-add"></span> Adaugă Proiect</a></li>
+                <li><a href="request-form.html"><span class="sprite-icon icon-request"></span> Cereri</a></li> 
+                <li><a href="feedback-form.html"><span class="sprite-icon icon-feedback"></span> Feedback</a></li> 
+                <li><a href="admin.html"><span class="sprite-icon icon-admin"></span> Admin</a></li>
+
+                <li class="kanban-sidebar-wrapper">
+                    <div class="kanban-board-mini">
+                        <div class="kanban-column" id="inprogress">
+                            <h5>In Progress</h5>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="has-submenu">
+                    <a href="widgets.html"><span class="sprite-icon icon-widgets"></span> Widgeturi</a>
+                    <ul class="submenu">
+                        <li><a href="charts.html"><span class="sprite-icon icon-charts"></span> Grafice</a></li>
+                        <li><a href="alerts.html"><span class="sprite-icon icon-alerts"></span> Alerte Sistem</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+    <main class="animatie-intrare">
+        <h1>Panou Mentorat</h1>
+        
+        <section class="dashboard-wrapper">
+            <div class="dashboard-header">
+                <h3>Monitorizare Activitati Proiecte</h3>
+            </div>
+            
+            <div class="dashboard-body">
+                <aside class="dashboard-side-menu">
+                    <h4>Filtre Status:</h4>
+                    <label><input type="checkbox" checked> In Lucru</label><br>
+                    <label><input type="checkbox" checked> Finalizate</label><br>
+                    <label><input type="checkbox"> Intarziate</label>
+                </aside>
+
+                <div class="dashboard-main-content">
+                    <ul class="lista-principala">
+                        <li class="proiect-item">
+                            <span class="toggle-titlu">📁 Modernizare Infrastructură</span>
+                            <ul class="sublista">
+                                <li>Sarcina 1.1: Achiziție Servere</li>
+                                <li>Sarcina 1.2: Configurare Firewall</li>
+                            </ul>
+                        </li>
+
+                        <li class="proiect-item">
+                            <span class="toggle-titlu">📁 Optimizare SEO Site</span>
+                            <ul class="sublista">
+                                <li>Sarcina 2.1: Analiză cuvinte cheie</li>
+                                <li>Sarcina 2.2: Refacere meta-tag-uri</li>
+                                <li>Sarcina 2.3: Optimizare viteză încărcare</li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const butoaneToggle = document.querySelectorAll(".toggle-titlu");
+
+            butoaneToggle.forEach(function (buton) {
+                buton.addEventListener("click", function () {
+                    const parinte = this.parentElement;
+
+                    parinte.classList.toggle("deschis");
+
+                    console.log("Toggle deschis pentru:", this.innerText);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+
+<style>
+    /* Stil pentru Kanban-ul din Sidebar */
+    .kanban-sidebar-wrapper {
+        padding: 15px;
+        background: rgba(0, 0, 0, 0.2); /* Un fundal subtil să-l diferențieze */
+        margin: 10px 0;
+    }
+
+    .kanban-board-mini {
+        display: flex;
+        flex-direction: column; /* Coloanele vor fi una sub alta */
+        gap: 15px;
+    }
+
+    .kanban-column {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 4px;
+        padding: 8px;
+        min-height: 50px;
+        border: 1px dashed rgba(255,255,255,0.2);
+    }
+
+    .kanban-column h5 {
+        color: #bdc3c7;
+        margin: 0 0 8px 0;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+    }
+
+    .kanban-item {
+        background: #fff;
+        color: #333;
+        padding: 8px;
+        margin-bottom: 5px;
+        border-radius: 3px;
+        font-size: 0.85rem;
+        cursor: grab;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .drag-over {
+        background: rgba(52, 152, 219, 0.2) !important;
+    }
+
+:root {
+    --bg-color: #f4f7f6;
+    --sidebar-bg: #2c3e50;
+    --accent: #d9534f;
+    --text-color: #333;
+    --white: #ffffff;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    display: flex; 
+    margin: 0;
+    min-height: 100vh;
+}
+
+#main-navigation {
+    width: 260px;
+    background-color: var(--sidebar-bg);
+    color: white;
+    flex-shrink: 0; 
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 0 0;
+}
+
+.nav-menu li {
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.nav-menu a {
+    color: #bdc3c7;
+    text-decoration: none;
+    display: block;
+    padding: 15px 20px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.nav-menu a:hover {
+    background-color: var(--accent);
+    color: white;
+    padding-left: 30px;
+}
+
+main.animatie-intrare {
+    flex-grow: 1; 
+    padding: 40px;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+h1 {
+    font-size: 2.2rem;
+    margin-bottom: 30px;
+    position: relative;
+    display: inline-block;
+}
+
+h1::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background-color: var(--accent);
+    margin-top: 10px;
+}
+
+.dashboard-wrapper {
+    background: var(--white);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+}
+
+.dashboard-header h3 {
+    background-color: #fcfcfc;
+    margin: 0;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    font-size: 1.2rem;
+}
+
+.dashboard-body {
+    display: flex;
+    padding: 20px;
+    gap: 30px;
+}
+
+.dashboard-side-menu {
+    flex: 0 0 200px;
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 6px;
+    border: 1px solid #eee;
+}
+
+.dashboard-main-content {
+    flex: 1;
+}
+
+.lista-principala {
+    list-style: none;
+    padding: 0;
+}
+
+.proiect-item {
+    border: 1px solid #edf2f7;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    transition: transform 0.2s;
+}
+
+.proiect-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.toggle-titlu {
+    display: block;
+    padding: 15px;
+    background: #fff;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 8px;
+}
+
+.toggle-titlu::before {
+    content: "▶";
+    font-size: 0.7em;
+    margin-right: 10px;
+    color: var(--accent);
+}
+
+.sublista {
+    display: none;
+    padding: 15px 15px 15px 45px;
+    background: #fcfcfc;
+    border-top: 1px solid #eee;
+}
+
+.proiect-item.deschis .sublista {
+    display: block;
+}
+
+@keyframes slideInFade {
+    0% { opacity: 0; transform: translateY(20px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+.animatie-intrare {
+    animation: slideInFade 0.6s ease-out forwards;
+}
+</style>
+

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Alerte Sistem - Project Manager</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style-vertical.css"> 
+</head>
+<body>
+        <nav id="main-navigation">
+            <ul class="nav-menu">
+                <li class="has-submenu">
+                    <a href="first-page.html"><span class="sprite-icon icon-home"></span> Dashboard</a>
+                    <ul class="submenu">
+                        <li><a href="stats.html"><span class="sprite-icon icon-stats"></span> Statistici Generale</a></li>
+                        <li><a href="reports.html"><span class="sprite-icon icon-reports"></span> Rapoarte Lunare</a></li>
+                    </ul>
+                </li>
+
+                <li><a href="second-page.html"><span class="sprite-icon icon-add"></span> Adaugă Proiect</a></li>
+                <li><a href="request-form.html"><span class="sprite-icon icon-request"></span> Cereri</a></li> 
+                <li><a href="feedback-form.html"><span class="sprite-icon icon-feedback"></span> Feedback</a></li> 
+                <li><a href="admin.html"><span class="sprite-icon icon-admin"></span> Admin</a></li> 
+
+                <li class="has-submenu">
+                    <a href="widgets.html"><span class="sprite-icon icon-widgets"></span> Widgeturi</a>
+                    <ul class="submenu">
+                        <li><a href="charts.html"><span class="sprite-icon icon-charts"></span> Grafice</a></li>
+                        <li><a href="alerts.html"><span class="sprite-icon icon-alerts"></span> Alerte Sistem</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+    <main>
+        <header>
+            <h1>Centru de Notificari si Alerte</h1>
+        </header>
+        
+        <form>
+            <fieldset class="alert-warning">
+                <legend><strong>Atentie (Warning)</strong></legend>
+                <p>Serverul de backup va intra în mentenanta programata vineri la ora 23:00.</p>
+            </fieldset>
+
+            <fieldset class="alert-critical">
+                <legend><strong>Critic</strong></legend>
+                <p>Baza de date principala a atins 95% din capacitatea de stocare alocata. Va rugam sa contactati departamentul de infrastructura.</p>
+            </fieldset>
+        </form>
+    </main>
+</body>
+</html>

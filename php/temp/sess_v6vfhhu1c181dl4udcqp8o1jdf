@@ -1,0 +1,1 @@
+captcha_num1|i:4;captcha_num2|i:1;user_id|i:1;username|s:5:"admin";role|s:5:"admin";full_name|s:11:"Hacked User";logged_in_at|i:1779693317;ip_address|s:3:"::1";csrf_token|s:64:"fcfb9b6b60267a778825c66c75ca8b19a48c38bff7103370f793f48782d17a94";

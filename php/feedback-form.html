@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Feedback - Project Management System</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --sidebar-bg: #2c3e50;
+            --accent: #d9534f;
+            --text-color: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            display: flex;
+            flex-direction: row; 
+            align-items: flex-start;
+            background-color: var(--bg-color);
+            font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        #main-navigation {
+            width: 260px;
+            height: 100vh;
+            background-color: var(--sidebar-bg); 
+            color: var(--white);
+            position: sticky;
+            top: 0;
+            flex-shrink: 0; 
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+            z-index: 100;
+        }
+
+        .nav-menu {
+            list-style: none;
+            padding: 0;
+            margin: 20px 0 0 0;
+        }
+
+        .nav-menu li {
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .nav-menu a {
+            color: #bdc3c7;
+            text-decoration: none;
+            display: block;
+            padding: 15px 20px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            background-color: var(--accent);
+            color: var(--white);
+            padding-left: 30px;
+        }
+
+        .has-submenu .submenu {
+            display: none;
+            background-color: rgba(0, 0, 0, 0.15);
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .has-submenu:hover .submenu {
+            display: block;
+        }
+
+        .submenu li { border-bottom: none; }
+        .submenu a { padding-left: 40px; font-size: 0.9em; }
+
+        .sprite-icon {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            background-image: url('sprites.svg');
+            background-repeat: no-repeat;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+
+        .icon-home     { background-position: 0 0; }
+        .icon-add      { background-position: -20px 0; }
+        .icon-widgets  { background-position: -40px 0; }
+        .icon-stats    { background-position: -60px 0; }
+        .icon-reports  { background-position: -80px 0; }
+        .icon-charts   { background-position: -100px 0; }
+        .icon-alerts   { background-position: -120px 0; }
+        .icon-request  { background-position: -140px 0; }
+        .icon-feedback { background-position: -160px 0; }
+        .icon-admin    { background-position: -180px 0; }
+
+        main {
+            flex-grow: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column !important;
+            align-items: center;
+            justify-content: flex-start;
+            height: 100vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+            width: calc(100% - 260px);
+        }
+
+        .sectiune-feedback {
+            width: 100%;
+            max-width: 900px;
+            background: #ffffff;
+            padding: 30px;
+            margin: 0 auto 50px auto; 
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            border-top: 5px solid #27ae60;
+            box-sizing: border-box;
+        }
+
+        .sectiune-feedback h3 {
+            color: #2c3e50;
+            margin-top: 0;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .feedback-style ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .feedback-style li {
+            margin-bottom: 22px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feedback-style li:last-child {
+            flex-direction: row;
+            gap: 15px;
+            align-items: center;
+            margin-top: 10px;
+        }
+
+        .feedback-style label {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-size: 0.9rem;
+        }
+
+        .feedback-style input[type="text"],
+        .feedback-style input[type="email"],
+        .feedback-style input[type="tel"],
+        .feedback-style input[type="url"],
+        .feedback-style input[type="search"],
+        .feedback-style input[type="password"],
+        .feedback-style input[type="number"],
+        .feedback-style input[type="date"],
+        .feedback-style input[type="time"],
+        .feedback-style input[type="month"],
+        .feedback-style select,
+        .feedback-style textarea {
+            padding: 12px;
+            border: 1px solid #dcdde1;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            font-family: inherit;
+            font-size: 0.95rem;
+            box-sizing: border-box;
+            transition: all 0.2s ease;
+        }
+
+        .feedback-style input:focus, 
+        .feedback-style textarea:focus, 
+        .feedback-style select:focus {
+            outline: none;
+            border-color: #27ae60;
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.15);
+        }
+
+        .feedback-style input[type="radio"],
+        .feedback-style input[type="checkbox"] {
+            margin-right: 10px;
+            cursor: pointer;
+            accent-color: #27ae60;
+        }
+
+        .feedback-style li label:has(input) {
+            display: flex;
+            align-items: center;
+            font-weight: 400;
+            margin-top: 5px;
+            cursor: pointer;
+        }
+
+        .feedback-style input[type="range"] {
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+            accent-color: #27ae60;
+        }
+
+        .feedback-style input[type="color"] {
+            height: 50px;
+            width: 100px;
+            padding: 2px;
+            border: 1px solid #ddd;
+            cursor: pointer;
+            border-radius: 8px;
+        }
+
+        .feedback-style input[type="submit"],
+        .feedback-style input[type="reset"] {
+            font-weight: bold;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.2s, opacity 0.2s;
+            font-size: 1rem;
+            margin-top: 0;
+        }
+
+        .feedback-style input[type="submit"] {
+            background-color: #27ae60;
+            color: white;
+        }
+
+        .feedback-style input[type="submit"]:hover {
+            background-color: #219150;
+            transform: translateY(-2px);
+        }
+
+        .feedback-style input[type="reset"] {
+            background-color: #95a5a6;
+            color: white;
+        }
+
+        .feedback-style input[type="reset"]:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        #browser_input {
+            background-image: url("data:image/svg+xml,%3Csvg fill='%23000' height='24' viewBox='0 0 24 24' width='24' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3Cpath d='M0 0h24v24H0z' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 10px center;
+        }
+    </style>
+</head>
+<body>
+
+    <nav id="main-navigation">
+        <ul class="nav-menu">
+            <li class="has-submenu">
+                <a href="first-page.html"><span class="sprite-icon icon-home"></span> Dashboard</a>
+                <ul class="submenu">
+                    <li><a href="stats.html"><span class="sprite-icon icon-stats"></span> Statistici Generale</a></li>
+                    <li><a href="reports.html"><span class="sprite-icon icon-reports"></span> Rapoarte Lunare</a></li>
+                </ul>
+            </li>
+            <li><a href="second-page.html"><span class="sprite-icon icon-add"></span> Adaugă Proiect</a></li>
+            <li><a href="request-form.html"><span class="sprite-icon icon-request"></span> Cereri</a></li> 
+            <li><a href="feedback-form.html"><span class="sprite-icon icon-feedback"></span> Feedback</a></li> 
+            <li><a href="admin.html"><span class="sprite-icon icon-admin"></span> Admin</a></li> 
+            <li class="has-submenu">
+                <a href="widgets.html"><span class="sprite-icon icon-widgets"></span> Widgeturi</a>
+                <ul class="submenu">
+                    <li><a href="charts.html"><span class="sprite-icon icon-charts"></span> Grafice</a></li>
+                    <li><a href="alerts.html"><span class="sprite-icon icon-alerts"></span> Alerte Sistem</a></li>
+                </ul>
+            </li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="sectiune-feedback">
+            <h3>Trimite Feedback sau Raporteaza o Eroare</h3>
+            <form id="form-feedback" class="feedback-style" action="feedback.php" method="POST" enctype="multipart/form-data">
+                
+                <input type="hidden" name="app_version" value="v3.1.2026">
+
+                <ul>
+                    <li>
+                        <label for="nume_feedback">Numele tau:</label>
+                        <input type="text" id="nume_feedback" name="nume_feedback" placeholder="Ex: Popescu Andrei">
+                    </li>
+
+                    <li>
+                        <label for="email_feedback">Adresa de email:</label>
+                        <input type="email" id="email_feedback" name="email_feedback" required placeholder="nume@exemplu.ro">
+                    </li>
+
+                    <li>
+                        <label for="tel_feedback">Telefon (optional):</label>
+                        <input type="tel" id="tel_feedback" name="tel_feedback" placeholder="07xxxxxxxx">
+                    </li>
+
+                    <li>
+                        <label for="url_eroare">Link-ul paginii cu problema:</label>
+                        <input type="url" id="url_eroare" name="url_eroare" placeholder="https://pms.ro/pagina-mea">
+                    </li>
+
+                    <li>
+                        <label for="tip_mesaj">Despre ce este vorba?</label>
+                        <select id="tip_mesaj" name="tip_mesaj">
+                            <option value="bug">Eroare (Bug)</option>
+                            <option value="sugestie">Sugestie de imbunatatire</option>
+                            <option value="intrebare">Intrebare tehnica</option>
+                        </select>
+                    </li>
+
+                    <li>
+                        <label for="browser_input">Browser folosit:</label>
+                        <input list="browsere" id="browser_input" name="browser">
+                        <datalist id="browsere">
+                            <option value="Google Chrome">
+                            <option value="Mozilla Firefox">
+                            <option value="Safari">
+                            <option value="Microsoft Edge">
+                        </datalist>
+                    </li>
+
+                    <li>
+                        <label for="tag_search">Cauta eticheta problema (tag):</label>
+                        <input type="search" id="tag_search" name="tag_search" placeholder="Ex: login, tabel, carusel...">
+                    </li>
+
+                    <li>
+                        <label for="subiect_mesaj">Subiect:</label>
+                        <input type="text" id="subiect_mesaj" name="subiect_mesaj" placeholder="Pe scurt, despre ce e vorba?" required>
+                    </li>
+
+                    <li>
+                        <label for="mesaj_detaliat">Mesajul tau:</label>
+                        <textarea id="mesaj_detaliat" name="mesaj_detaliat" rows="4" placeholder="Descrie aici detaliile..."></textarea>
+                    </li>
+
+                    <li>
+                        <label for="data_incident">Data la care ai observat problema:</label>
+                        <input type="date" id="data_incident" name="data_incident">
+                    </li>
+
+                    <li>
+                        <label for="ora_incident">Ora aproximativa:</label>
+                        <input type="time" id="ora_incident" name="ora_incident">
+                    </li>
+
+                    <li>
+                        <label for="luna_abonament">Luna inceperii colaborarii:</label>
+                        <input type="month" id="luna_abonament" name="luna_abonament">
+                    </li>
+
+                    <li>
+                        Sistem de operare:
+                        <label><input type="radio" name="os" value="windows" checked> Windows</label>
+                        <label><input type="radio" name="os" value="macos"> MacOS/iOS</label>
+                        <label><input type="radio" name="os" value="android"> Android</label>
+                    </li>
+
+                    <li>
+                        Se poate reproduce eroarea?
+                        <label><input type="radio" name="repro" value="da"> Da</label>
+                        <label><input type="radio" name="repro" value="nu"> Nu/Random</label>
+                    </li>
+
+                    <li>
+                        <label for="satisfactie">Cat de multumit esti de aplicatie? (1-10):</label>
+                        <input type="number" id="satisfactie" name="satisfactie" min="1" max="10" value="8">
+                    </li>
+
+                    <li>
+                        <label for="severitate">Cat de urgenta este problema? (1-5):</label>
+                        <input type="range" id="severitate" name="severitate" min="1" max="5" value="3">
+                    </li>
+
+                    <li>
+                        <label for="screenshot">Incarca o imagine cu eroarea:</label>
+                        <input type="file" id="screenshot" name="screenshot" accept="image/*">
+                    </li>
+
+                    <li>
+                        <label for="culoare_eroare">Alege culoarea care apare gresit in UI:</label>
+                        <input type="color" id="culoare_eroare" name="culoare_eroare" value="#ff0000">
+                    </li>
+
+                    <li>
+                        <label for="cod_anonim">Cod PIN pentru feedback anonim (4 cifre):</label>
+                        <input type="password" id="cod_anonim" name="cod_anonim" maxlength="4" placeholder="****">
+                    </li>
+
+                    <li>
+                        <label>
+                            <input type="checkbox" name="acord_contact" value="da">
+                            Sunt de acord sa fiu contactat pentru detalii tehnice.
+                        </label>
+                    </li>
+
+                    <li style="list-style: none; margin-top: 20px;">
+                        <input type="submit" value="Trimite Feedback" style="background-color: #27ae60; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                        <input type="reset" value="Reseteaza Formular" style="background-color: #95a5a6; color: white; padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer; margin-left: 10px;">
+                    </li>
+                </ul>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

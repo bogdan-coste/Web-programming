@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<section class="kanban-section">
+    <h3>Board Interactiv Task-uri</h3>
+    <div class="kanban-board">
+
+        <div class="kanban-column" id="todo">
+            <h4>To Do</h4>
+        </div>
+
+        <div class="kanban-column" id="inprogress">
+            <h4>In Progress</h4>
+        </div>
+
+        <div class="kanban-column" id="done">
+            <h4>Done</h4>
+        </div>
+
+    </div>
+</section>
+
+<style>
+    .kanban-board {
+        display: flex;
+        gap: 20px;
+        padding: 20px;
+        background: #f0f2f5;
+        border-radius: 10px;
+        width: 100%;
+        max-width: 900px;
+    }
+
+    .kanban-column {
+        flex: 1;
+        background: #ebedf0;
+        border-radius: 5px;
+        min-height: 200px;
+        padding: 10px;
+        border: 2px dashed transparent;
+        transition: background 0.3s, border-color 0.3s;
+    }
+
+    .kanban-column.drag-over {
+        background: #dfe3e6;
+        border-color: #3498db;
+    }
+
+    .kanban-item {
+        background: white;
+        margin-bottom: 10px;
+        padding: 15px;
+        border-radius: 4px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        cursor: grab;
+    }
+
+    .kanban-item:active {
+        cursor: grabbing;
+    }
+</style>
